@@ -50,6 +50,34 @@ const recentBuildPosts = [
   },
 ];
 
+function LandscapeProjectPreview({ project }: { project: (typeof allProjects)[number] }) {
+  if (!project.thumbnail) {
+    return (
+      <div className="bg-slate-800 h-16 w-full rounded flex items-center justify-center text-[10px] text-foreground/30 uppercase tracking-tighter">
+        Preview
+      </div>
+    );
+  }
+
+  const image = (
+    <img
+      src={project.thumbnail}
+      alt={project.article ? "" : project.title}
+      loading="lazy"
+      decoding="async"
+      className="h-full w-full object-cover aspect-video"
+    />
+  );
+
+  if (project.article) return image;
+
+  return (
+    <Link to="/projects/$projectId" params={{ projectId: project._meta.path }}>
+      {image}
+    </Link>
+  );
+}
+
 export default function RightPanel() {
   return (
     <main className="pt-24 lg:w-1/2 lg:py-24 gap-y-10">
@@ -138,21 +166,7 @@ export default function RightPanel() {
                   <img src={project.thumbnail} alt="" width={64} height={64} loading="lazy" decoding="async" className="rounded-lg" />
                 ) : (
                   <div className="rounded border-2 border-foreground/10 transition group-hover:border-foreground/30 overflow-hidden">
-                    {project.thumbnail ? (
-                      <Link to="/projects/$projectId" params={{ projectId: project._meta.path }}>
-                        <img
-                          src={project.thumbnail}
-                          alt={project.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover aspect-video"
-                        />
-                      </Link>
-                    ) : (
-                      <div className="bg-slate-800 h-16 w-full rounded flex items-center justify-center text-[10px] text-foreground/30 uppercase tracking-tighter">
-                        Preview
-                      </div>
-                    )}
+                    <LandscapeProjectPreview project={project} />
                   </div>
                 )}
               </div>

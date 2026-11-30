@@ -1,0 +1,9 @@
+{
+  "profile": "web",
+  "checks": [
+    {"id":"production-build","category":"code","expect":"The locked portfolio dependency set builds a production bundle.","method":"command","argv":["bun","--bun","run","build"]},
+    {"id":"blog-navigation","category":"runtime","expect":"The homepage Projects section and archive expose the canonical external href and click through to the live article. The old detail URL redirects and other projects retain their destinations.","method":"observed"},
+    {"id":"preview-layout","category":"visual","expect":"The original landscape Hermes artwork remains legible, square app icons remain intact, and neither listing overflows at desktop and mobile widths.","method":"observed"},
+    {"id":"keyboard-link","category":"accessibility","expect":"Each Hermes card has one named link, a visible focus state, and Enter opens the public article.","method":"observed"}
+  ]
+}
