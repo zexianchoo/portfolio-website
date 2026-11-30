@@ -2,6 +2,7 @@
 title: "Hermes"
 summary: "I wanted to ask for a file without opening another app."
 thumbnail: "/projects/hermes/thumbnail.webp"
+article: "https://blog.seanchoo.dev/posts/hermes/"
 technologies: ["Hermes Agent", "Telegram", "Seafile", "MCP"]
 year: "2026"
 order: 0
