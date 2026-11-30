@@ -1,6 +1,7 @@
 // index.tsx
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { allProjects } from 'content-collections'
+import ProjectLink from '@/components/ProjectLink'
 import BackLink from '@/components/BackLink'
 
 export const Route = createFileRoute('/projects/')({
@@ -38,13 +39,16 @@ function ProjectsArchive() {
               {project.year || "Ongoing"}
             </div>
 
-            {/* THUMBNAIL */}
-            <div className="md:col-span-3 overflow-hidden rounded-lg border border-foreground/10 aspect-video bg-foreground/5">
-               {project.thumbnail ? (
-                  <img 
-                    src={`${project.thumbnail}`} 
-                    alt={project.title} 
-                    // 3. Defer loading for images further down the page
+            {project.thumbnailIsIcon ? (
+              <div className="md:col-span-3">
+                <img src={project.thumbnail} alt="" width={88} height={88} loading="lazy" decoding="async" className="rounded-xl" />
+              </div>
+            ) : (
+              <div className="md:col-span-3 overflow-hidden rounded-lg border border-foreground/10 aspect-video bg-foreground/5">
+                {project.thumbnail ? (
+                  <img
+                    src={project.thumbnail}
+                    alt={project.title}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -54,19 +58,13 @@ function ProjectsArchive() {
                     No Preview
                   </div>
                 )}
-            </div>
+              </div>
+            )}
 
             {/* CONTENT */}
             <div className="md:col-span-7">
               <h2 className="text-2xl font-heading font-bold text-foreground group-hover:text-accent">
-                {/* TanStack <Link> automatically pre-fetches the loader data of the destination! */}
-                <Link 
-                  to="/projects/$projectId" 
-                  params={{ projectId: project._meta.path }}
-                  className="static before:absolute before:inset-0 before:z-0"
-                >
-                  {project.title}
-                </Link>
+                <ProjectLink project={project} className="static before:absolute before:inset-0 before:z-0" />
               </h2>
               
               <p className="mt-3 text-foreground/70 leading-relaxed">

@@ -1,6 +1,7 @@
 // import { aboutMe, experiences } from "@/features/home/RightPanelContentMaps";
 import { allProjects, allAbouts, allExperiences } from "content-collections";
 import { Link } from '@tanstack/react-router';
+import ProjectLink from '@/components/ProjectLink';
 import TechStack from "@/features/techstack/TechStack";
 const sortedFeaturedProjects = [...allProjects]
   .sort((a, b) => a.order - b.order)
@@ -128,42 +129,40 @@ export default function RightPanel() {
           {sortedFeaturedProjects.map((project) => (
             <div 
               key={project._meta.path} 
-              className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:mb-12 lg:hover:opacity-100! lg:group-hover/list:opacity-50"
+              className={`group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:mb-12 lg:hover:opacity-100! lg:group-hover/list:opacity-50 ${project.thumbnailIsIcon ? "max-sm:grid-cols-[4rem_minmax(0,1fr)] max-sm:gap-x-3 max-sm:pb-6" : ""}`}
             >
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition lg:-inset-x-6 lg:block lg:group-hover:bg-foreground/5" />
               
-              {/* Thumbnail Preview */}
-              <div className="z-10 sm:col-span-2 mt-1 rounded border-2 border-foreground/10 transition group-hover:border-foreground/30 sm:order-1 overflow-hidden">
-                {project.thumbnail ? (
-                  <Link 
-                    to="/projects/$projectId" 
-                    params={{ projectId: project._meta.path }}
-                    className=""
-                  >
-                    <img 
-                      src={project.thumbnail} 
-                      alt={project.title} 
-                      loading="lazy" 
-                      decoding="async"
-                      className="h-full w-full object-cover aspect-video"
-                    />
-                  </Link>
+              <div className="z-10 sm:col-span-2 mt-1 sm:order-1">
+                {project.thumbnailIsIcon ? (
+                  <img src={project.thumbnail} alt="" width={64} height={64} loading="lazy" decoding="async" className="rounded-lg" />
                 ) : (
-                  <div className="bg-slate-800 h-16 w-full rounded flex items-center justify-center text-[10px] text-foreground/30 uppercase tracking-tighter">
-                    Preview
+                  <div className="rounded border-2 border-foreground/10 transition group-hover:border-foreground/30 overflow-hidden">
+                    {project.thumbnail ? (
+                      <Link to="/projects/$projectId" params={{ projectId: project._meta.path }}>
+                        <img
+                          src={project.thumbnail}
+                          alt={project.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover aspect-video"
+                        />
+                      </Link>
+                    ) : (
+                      <div className="bg-slate-800 h-16 w-full rounded flex items-center justify-center text-[10px] text-foreground/30 uppercase tracking-tighter">
+                        Preview
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
 
               <div className="z-10 sm:col-span-6 sm:order-2">
                 <h3 className="font-medium leading-snug text-foreground font-heading group-hover:text-accent">
-                  <Link 
-                    to="/projects/$projectId" 
-                    params={{ projectId: project._meta.path }}
-                    className="inline-flex items-baseline font-medium leading-tight text-foreground hover:text-accent focus-visible:text-accent group/link text-base before:absolute before:-inset-x-4 before:-inset-y-4 before:hidden before:rounded lg:before:block"
-                  >
-                    <span>{project.title}</span>
-                  </Link>
+                  <ProjectLink
+                    project={project}
+                    className={`inline-flex items-baseline font-medium leading-tight text-foreground hover:text-accent focus-visible:text-accent group/link text-base before:absolute before:-inset-x-4 before:-inset-y-4 before:rounded ${project.article ? "before:block" : "before:hidden lg:before:block"}`}
+                  />
                 </h3>
                 
                 {/* 3. Use 'summary' for the short description in the list */}
