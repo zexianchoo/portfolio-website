@@ -11,6 +11,8 @@ const projects = defineCollection({
     year: z.string().optional(),
     order: z.number(), 
     thumbnail: z.string(),
+    thumbnailIsIcon: z.boolean().default(false),
+    article: z.url().optional(),
     technologies: z.array(z.string()),
     summary: z.string(),
     content: z.string(),

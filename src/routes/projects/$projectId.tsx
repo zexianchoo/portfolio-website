@@ -1,11 +1,12 @@
 // $projectId.tsx
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 import BackLink from '@/components/BackLink'
 import { allProjects } from "content-collections";
 
 export const Route = createFileRoute('/projects/$projectId')({
   loader: ({ params }) => {
     const project = allProjects.find((p) => p._meta.path === params.projectId)
+    if (project?.article) throw redirect({ href: project.article })
     return { project }
   },
   head: ({ loaderData }) => {

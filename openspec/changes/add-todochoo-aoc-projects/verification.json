@@ -1,0 +1,34 @@
+{
+  "profile": "web",
+  "checks": [
+    {
+      "id": "production-build",
+      "category": "code",
+      "method": "command",
+      "expect": "The website builds.",
+      "argv": [
+        "bun",
+        "run",
+        "build"
+      ]
+    },
+    {
+      "id": "navigation",
+      "category": "runtime",
+      "expect": "Both Projects listings and the Writing links open the correct article.",
+      "method": "observed"
+    },
+    {
+      "id": "visual",
+      "category": "visual",
+      "expect": "The two square icons remain whole and readable in both project layouts at desktop and narrow widths.",
+      "method": "observed"
+    },
+    {
+      "id": "accessibility",
+      "category": "accessibility",
+      "expect": "Both new cards have named keyboard-accessible links, and existing internal projects still open.",
+      "method": "observed"
+    }
+  ]
+}
