@@ -19,6 +19,7 @@ const recentBuildPosts = [
     title: 'TodoChoo',
     description: 'A task manager built around a calm daily workflow.',
     href: 'https://blog.seanchoo.dev/posts/todochoo/',
+    icon: '/writing/todochoo.webp',
   },
   {
     title: 'E-Ink Messenger',
@@ -29,6 +30,7 @@ const recentBuildPosts = [
     title: 'AOC Media Control',
     description: 'A private iPhone remote for a small Raspberry Pi media setup.',
     href: 'https://blog.seanchoo.dev/posts/aoc-media-control/',
+    icon: '/writing/aoc-media.webp',
   },
   {
     title: 'ESP32 Commute Display',
@@ -212,12 +214,18 @@ export default function RightPanel() {
             <a
               key={post.href}
               href={post.href}
-              className="group relative grid pb-5 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:mb-5 lg:hover:opacity-100! lg:group-hover/list:opacity-50"
+              className={`group relative grid pb-5 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:mb-5 lg:hover:opacity-100! lg:group-hover/list:opacity-50 ${post.icon ? "max-sm:grid-cols-[2.5rem_minmax(0,1fr)] max-sm:gap-x-3" : ""}`}
             >
               <div className="absolute -inset-x-4 -inset-y-3 z-0 hidden rounded-md transition lg:-inset-x-6 lg:block lg:group-hover:bg-foreground/5" />
-              <span className="z-10 pt-1 text-xs font-semibold uppercase tracking-wide text-foreground/70 sm:col-span-2">
-                Build note
-              </span>
+              {post.icon ? (
+                <div className="z-10 sm:col-span-2">
+                  <img src={post.icon} alt="" width={40} height={40} loading="lazy" decoding="async" className="rounded-md" />
+                </div>
+              ) : (
+                <span className="z-10 pt-1 text-xs font-semibold uppercase tracking-wide text-foreground/70 sm:col-span-2">
+                  Build note
+                </span>
+              )}
               <div className="z-10 sm:col-span-6">
                 <h3 className="font-heading font-medium leading-snug text-foreground group-hover:text-accent">
                   {post.title} <span aria-hidden="true">↗</span>

@@ -1,0 +1,34 @@
+{
+  "profile": "web",
+  "checks": [
+    {
+      "id": "production-build",
+      "category": "code",
+      "method": "command",
+      "expect": "The existing build succeeds with the update.",
+      "argv": [
+        "bun",
+        "run",
+        "build"
+      ]
+    },
+    {
+      "id": "journey",
+      "category": "runtime",
+      "expect": "Both posts remain reachable by keyboard from Writing.",
+      "method": "observed"
+    },
+    {
+      "id": "visual",
+      "category": "visual",
+      "expect": "The two square icons render at mobile and desktop widths in both themes.",
+      "method": "observed"
+    },
+    {
+      "id": "accessibility",
+      "category": "accessibility",
+      "expect": "The decorative images do not duplicate link names in the accessibility tree.",
+      "method": "observed"
+    }
+  ]
+}
