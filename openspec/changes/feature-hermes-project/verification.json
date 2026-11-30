@@ -1,0 +1,10 @@
+{
+  "profile": "web",
+  "checks": [
+    {"id":"production-build","category":"code","expect":"Locked dependencies build the production portfolio bundle.","method":"command","argv":["bun","--bun","run","build"]},
+    {"id":"projects-journey","category":"runtime","expect":"Homepage Projects and the archive open the Hermes detail, its link opens the live public article, and Writing and the existing projects remain reachable.","method":"observed"},
+    {"id":"thumbnail-layout","category":"visual","expect":"The original thumbnail loads and remains legible in the card and detail at desktop and narrow widths without overflow.","method":"observed"},
+    {"id":"keyboard-journey","category":"accessibility","expect":"Named links have visible focus and Enter opens the project detail and article, with descriptive image alt text.","method":"observed"},
+    {"id":"public-content","category":"code","expect":"Project copy and build metadata contain public-safe content, and the WebP has no embedded EXIF, XMP or ICC metadata.","method":"observed"}
+  ]
+}
