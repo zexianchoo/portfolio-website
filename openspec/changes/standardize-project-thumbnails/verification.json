@@ -1,0 +1,9 @@
+{
+  "profile": "web",
+  "checks": [
+    {"id":"production-build","category":"code","expect":"The existing locked dependencies produce a valid portfolio bundle.","method":"command","argv":["bun","--bun","run","build"]},
+    {"id":"card-navigation","category":"runtime","expect":"Both listings keep the same direct article links and internal project links. Pressing an app thumbnail opens the existing article.","method":"observed"},
+    {"id":"wide-layout","category":"visual","expect":"Every project uses a 16:9 frame in desktop Chromium and iPhone-sized WebKit, with no overflow. On phones the frame is above the copy. Existing square art fits whole inside the frame.","method":"observed"},
+    {"id":"accessible-links","category":"accessibility","expect":"Every blog card still has one named link and keyboard focus and activation work from the project listings.","method":"observed"}
+  ]
+}
