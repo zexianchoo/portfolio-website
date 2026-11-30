@@ -1,0 +1,36 @@
+{
+  "profile": "web",
+  "checks": [
+    {
+      "id": "production-build",
+      "category": "code",
+      "expect": "The locked dependency install and production build produce a runnable server bundle.",
+      "method": "command",
+      "argv": ["bun", "--bun", "run", "build"]
+    },
+    {
+      "id": "writing-journey",
+      "category": "runtime",
+      "expect": "On the built homepage, Writing shows the new row first, the six existing notes and link destinations are preserved, and activating Hermes requests the exact canonical article URL using an intercepted fixture.",
+      "method": "observed"
+    },
+    {
+      "id": "responsive-writing",
+      "category": "visual",
+      "expect": "At desktop and narrow widths the Hermes row follows the existing layout with readable text, a visible title and no horizontal overflow.",
+      "method": "observed"
+    },
+    {
+      "id": "keyboard-writing",
+      "category": "accessibility",
+      "expect": "At desktop and narrow widths the named Hermes link is in reading order, has visible focus, and Enter opens the intended destination.",
+      "method": "observed"
+    },
+    {
+      "id": "public-content",
+      "category": "code",
+      "expect": "The product diff, rendered HTML and generated output contain only the public-safe Hermes copy and canonical URL; the row adds no media files, metadata or private details.",
+      "method": "observed"
+    }
+  ]
+}
