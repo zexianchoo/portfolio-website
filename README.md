@@ -17,6 +17,10 @@ To build this application for production:
 bun --bun run build
 ```
 
+## Deploying
+
+See [Deploy seanchoo.dev](docs/deploy.md) for image publication, the production restart, verification, and rollback.
+
 ## Testing
 
 This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
