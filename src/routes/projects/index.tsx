@@ -2,6 +2,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { allProjects } from 'content-collections'
 import ProjectLink from '@/components/ProjectLink'
+import ProjectThumbnail from '@/components/ProjectThumbnail'
 import BackLink from '@/components/BackLink'
 
 export const Route = createFileRoute('/projects/')({
@@ -39,27 +40,9 @@ function ProjectsArchive() {
               {project.year || "Ongoing"}
             </div>
 
-            {project.thumbnailIsIcon ? (
-              <div className="md:col-span-3">
-                <img src={project.thumbnail} alt="" width={88} height={88} loading="lazy" decoding="async" className="rounded-xl" />
-              </div>
-            ) : (
-              <div className="md:col-span-3 overflow-hidden rounded-lg border border-foreground/10 aspect-video bg-foreground/5">
-                {project.thumbnail ? (
-                  <img
-                    src={project.thumbnail}
-                    alt={project.article ? "" : project.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center text-[10px] uppercase tracking-tighter">
-                    No Preview
-                  </div>
-                )}
-              </div>
-            )}
+            <div className="md:col-span-3">
+              <ProjectThumbnail project={project} />
+            </div>
 
             {/* CONTENT */}
             <div className="md:col-span-7">

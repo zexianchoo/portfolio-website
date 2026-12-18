@@ -2,6 +2,7 @@
 import { allProjects, allAbouts, allExperiences } from "content-collections";
 import { Link } from '@tanstack/react-router';
 import ProjectLink from '@/components/ProjectLink';
+import ProjectThumbnail from '@/components/ProjectThumbnail';
 import TechStack from "@/features/techstack/TechStack";
 const sortedFeaturedProjects = [...allProjects]
   .sort((a, b) => a.order - b.order)
@@ -49,34 +50,6 @@ const recentBuildPosts = [
     href: 'https://blog.seanchoo.dev/posts/homelab-migration-2026/',
   },
 ];
-
-function LandscapeProjectPreview({ project }: { project: (typeof allProjects)[number] }) {
-  if (!project.thumbnail) {
-    return (
-      <div className="bg-slate-800 h-16 w-full rounded flex items-center justify-center text-[10px] text-foreground/30 uppercase tracking-tighter">
-        Preview
-      </div>
-    );
-  }
-
-  const image = (
-    <img
-      src={project.thumbnail}
-      alt={project.article ? "" : project.title}
-      loading="lazy"
-      decoding="async"
-      className="h-full w-full object-cover aspect-video"
-    />
-  );
-
-  if (project.article) return image;
-
-  return (
-    <Link to="/projects/$projectId" params={{ projectId: project._meta.path }}>
-      {image}
-    </Link>
-  );
-}
 
 export default function RightPanel() {
   return (
@@ -157,18 +130,12 @@ export default function RightPanel() {
           {sortedFeaturedProjects.map((project) => (
             <div 
               key={project._meta.path} 
-              className={`group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:mb-12 lg:hover:opacity-100! lg:group-hover/list:opacity-50 ${project.thumbnailIsIcon ? "max-sm:grid-cols-[4rem_minmax(0,1fr)] max-sm:gap-x-3 max-sm:pb-6" : ""}`}
+              className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:mb-12 lg:hover:opacity-100! lg:group-hover/list:opacity-50"
             >
               <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition lg:-inset-x-6 lg:block lg:group-hover:bg-foreground/5" />
               
               <div className="z-10 sm:col-span-2 mt-1 sm:order-1">
-                {project.thumbnailIsIcon ? (
-                  <img src={project.thumbnail} alt="" width={64} height={64} loading="lazy" decoding="async" className="rounded-lg" />
-                ) : (
-                  <div className="rounded border-2 border-foreground/10 transition group-hover:border-foreground/30 overflow-hidden">
-                    <LandscapeProjectPreview project={project} />
-                  </div>
-                )}
+                <ProjectThumbnail project={project} linkInternalPreview />
               </div>
 
               <div className="z-10 sm:col-span-6 sm:order-2">
