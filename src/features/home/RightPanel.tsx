@@ -13,8 +13,18 @@ const sortedExperiences = [...allExperiences].sort((a, b) => a.order - b.order);
 
 const recentBuildPosts = [
   {
+    title: 'Herdr Tab Titles',
+    description: 'I taught Herdr to name my tabs after the first thing I asked Jcode.',
+    href: 'https://blog.seanchoo.dev/posts/herdr-tab-titles/',
+  },
+  {
+    title: 'Jcode TPS',
+    description: 'I added a tokens-per-second counter, then had to teach it when to stop.',
+    href: 'https://blog.seanchoo.dev/posts/jcode-tps/',
+  },
+  {
     title: 'Hermes',
-    description: 'I wanted an assistant for the little things I do over and over.',
+    description: 'I wanted to find a file from Telegram. My first rollout couldn’t reach Seafile.',
     href: 'https://blog.seanchoo.dev/posts/hermes/',
   },
   {
