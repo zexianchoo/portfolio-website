@@ -1,0 +1,35 @@
+{
+  "profile": "web",
+  "checks": [
+    {
+      "id": "production-build",
+      "category": "code",
+      "expect": "The locked dependency install and production build produce a runnable server bundle.",
+      "method": "command",
+      "argv": [
+        "bun",
+        "--bun",
+        "run",
+        "build"
+      ]
+    },
+    {
+      "id": "writing-journey",
+      "category": "runtime",
+      "expect": "On /#writing the first three links open local Herdr, Jcode and Hermes article fixtures at their canonical URLs. Six older links remain. Both project lists show the Telegram and Seafile summary.",
+      "method": "observed"
+    },
+    {
+      "id": "responsive-writing",
+      "category": "visual",
+      "expect": "At desktop and mobile widths all three rows are legible without overflow.",
+      "method": "observed"
+    },
+    {
+      "id": "keyboard-writing",
+      "category": "accessibility",
+      "expect": "Tab through the three named links in order and press Enter with visible focus on desktop and mobile.",
+      "method": "observed"
+    }
+  ]
+}
