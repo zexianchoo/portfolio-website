@@ -9,4 +9,4 @@ Add two Writing rows and refresh Hermes in Writing and Projects.
 - `portfolio-writing`: discover December builds.
 
 ## Impact
-Static copy only.
+Static copy and local square crops of the three illustrated blog covers in the existing Writing icon slot.

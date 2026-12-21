@@ -16,16 +16,19 @@ const recentBuildPosts = [
     title: 'Herdr Tab Titles',
     description: 'I taught Herdr to name my tabs after the first thing I asked Jcode.',
     href: 'https://blog.seanchoo.dev/posts/herdr-tab-titles/',
+    icon: '/writing/herdr-tab-titles.png',
   },
   {
     title: 'Jcode TPS',
     description: 'I added a tokens-per-second counter, then had to teach it when to stop.',
     href: 'https://blog.seanchoo.dev/posts/jcode-tps/',
+    icon: '/writing/jcode-tps.png',
   },
   {
     title: 'Hermes',
     description: 'I wanted to find a file from Telegram. My first rollout couldn’t reach Seafile.',
     href: 'https://blog.seanchoo.dev/posts/hermes/',
+    icon: '/writing/hermes.png',
   },
   {
     title: 'TodoChoo',
