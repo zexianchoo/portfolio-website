@@ -7,8 +7,6 @@ if (!posts) throw new Error('Usage: node scripts/writing-thumbnails.mjs /path/to
 
 // Row-major order matches the background positions in RightPanel.tsx.
 const tiles = [
-  ['public/writing/herdr-tab-titles.png'],
-  ['public/writing/jcode-tps.png'],
   ['public/writing/hermes.png'],
   ['public/writing/todochoo.webp'],
   [join(posts, 'eink-messenger/app-icon.webp')],
