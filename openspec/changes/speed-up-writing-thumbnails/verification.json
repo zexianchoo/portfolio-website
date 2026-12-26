@@ -1,0 +1,9 @@
+{
+  "profile": "web",
+  "checks": [
+    {"id":"build","category":"code","expect":"Build the portfolio with its checked-in assets and no Hugo build.","method":"command","argv":["bun","--bun","run","build"]},
+    {"id":"writing","category":"runtime","expect":"Load / cold with the nine listed posts. One hashed thumbnail sheet starts before scrolling. Blocking it leaves the links and reserved dimensions intact.","method":"observed"},
+    {"id":"visual","category":"visual","expect":"Review /#writing at desktop and phone widths for nine matching images, no Build note labels, clipping or overflow.","method":"observed"},
+    {"id":"keys","category":"accessibility","expect":"Tab through all nine named article links in order. Check decorative thumbnails are hidden from accessibility and Enter opens the expected local fixture at the blog URL.","method":"observed"}
+  ]
+}

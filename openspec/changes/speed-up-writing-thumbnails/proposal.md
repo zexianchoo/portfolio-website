@@ -1,0 +1,13 @@
+## Why
+Four of nine Writing entries have no artwork. The others request their icons lazily even though the existing assets already hit Cloudflare's cache.
+
+## What Changes
+- Give every listed note matching artwork. Fetch one small fingerprinted image on the homepage before scrolling.
+- Keep the article links, copy, theme and existing Projects assets.
+
+## Capabilities
+### New Capabilities
+- `portfolio-writing`: Recognize all nine posts by their artwork without waiting for individual icon downloads.
+
+## Impact
+Homepage Writing section and one local asset. No Hugo, hosting, Worker or cache rule changes.
